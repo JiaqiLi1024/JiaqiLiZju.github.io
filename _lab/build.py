@@ -91,7 +91,7 @@ def home():
     intro=tr('Jiaqi Li’s lab uses AI and single-cell genomics to study how DNA shapes cell identity and how gene regulation evolves across species.',
              '李佳琦实验室结合人工智能与单细胞组学，研究 DNA 序列如何塑造细胞特性，以及基因调控机制如何在不同物种间演化。')
     topics=[
-      ('dna', tr('DNA sequence','DNA 序列'), tr('DNA sequence to function','从 DNA 序列到功能'),
+      ('dna', tr('DNA sequence','DNA 序列'), tr('Understanding DNA','从 DNA 序列到功能'),
        tr('Can we predict which genes a cell will switch on from its DNA sequence?',
           '能否从 DNA 序列预测某类细胞会表达哪些基因？'),
        tr('We build models that read long stretches of DNA to predict gene expression and chromatin activity. We compare their predictions with experimental measurements in different cell types.',

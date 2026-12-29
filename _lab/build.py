@@ -84,8 +84,8 @@ def render_papers(selected):
     return '<div class="papers">'+result+'</div>'
 
 def home():
-    intro=tr('We use AI and single-cell genomics to study how DNA regulates genes across cell types and species, and how this changes in disease.',
-             '我们结合人工智能与单细胞组学，研究 DNA 序列如何调控基因表达，以及这些调控机制在物种演化与人类疾病中的作用。')
+    intro=tr('Jiaqi Li’s lab uses AI and single-cell genomics to study how DNA controls gene activity across species and in disease.',
+             '李佳琦实验室结合人工智能与单细胞组学，研究 DNA 序列如何调控基因表达，以及这些机制在物种演化和人类疾病中的作用。')
     names = tr(['DNA sequence','Regulatory evolution','Single-cell atlas'],['DNA 序列','调控演化','单细胞图谱'])
     topics=[
       (tr('Sequence to function','从序列到功能'),
@@ -117,7 +117,7 @@ def home():
     all_link=f'<a class="link" href="{href("publications/")}">{tr("View publications","论文列表")} {arrow}</a>'
     return f'''<section class="hero"><div class="wrap hero-grid">
     <div class="intro"><div class="eyebrow">{tr('ShanghaiTech University','上海科技大学')}</div>
-    <h1>{tr("Jiaqi Li Lab","李佳琦实验室")}<em>.</em></h1><p>{intro}</p>
+    <h1>Mol-AI-Qlab<em>.</em></h1><p>{intro}</p>
     <div class="actions"><a class="button" href="#research">{tr('Explore research','探索研究')} <span class="down">{arrow}</span></a>
     <a class="link" href="{href("about/")}">{tr('Meet Jiaqi Li','关于李佳琦')} {arrow}</a></div></div>
     <figure><canvas id="atlas" role="img" width="1400" height="1000" data-names='{json.dumps(names,ensure_ascii=False)}' aria-label="{names[0]}"></canvas>
@@ -142,7 +142,7 @@ def about():
     <h1>{tr("Jiaqi Li","李佳琦")}<em>.</em></h1>
     <p>{tr("李佳琦 · PhD","Jiaqi Li, PhD")}</p>{profiles()}</aside>
     <article><h2>{tr('About me','个人简介')}</h2>
-    <p>{tr('I lead a research group at ShanghaiTech University’s School of Life Science and Technology. I study how cells read the genome. A question that guides my work is how cells with the same DNA come to express different sets of genes.', '我在上海科技大学生命科学与技术学院主持课题组。我一直想理解，拥有相同 DNA 的细胞，为什么会表达不同的基因？')}</p>
+    <p>{tr('I lead Mol-AI-Qlab at ShanghaiTech University’s School of Life Science and Technology. I study how cells read the genome. A question that guides my work is how cells with the same DNA come to express different sets of genes.', '我在上海科技大学生命科学与技术学院主持 Mol-AI-Qlab 课题组。我一直想理解，拥有相同 DNA 的细胞，为什么会表达不同的基因？')}</p>
     <p>{tr('I began by comparing the genomes of two closely related moth species. During my PhD at Zhejiang University, I turned to single-cell atlases, using deep learning to identify regulatory programs shared across species.', '本科期间，我从两种近缘茶尺蠖的比较基因组研究入手。在浙江大学攻读博士学位期间，我转向单细胞图谱研究，利用深度学习寻找不同物种共有的基因调控程序。')}</p>
     <p>{tr('My group now develops models that predict regulatory activity from DNA. We use them to investigate how regulation evolves and how genetic variation contributes to disease.', '现在，我们开发从 DNA 序列预测调控活性的模型，用它们研究基因调控如何演化，以及遗传变异如何参与疾病的发生。')}</p>
     <a class="link" href="{href("publications/")}">{tr("View publications","查看论文")} {arrow}</a>
@@ -154,14 +154,14 @@ def about():
 def publications():
     buttons=''.join(f'<button data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{name}</button>' for k,name in
                     [('all',tr('All','全部')),('journal',tr('Journal articles','期刊论文')),('preprint',tr('Preprints','预印本'))])
-    return f'''<section class="wrap listing"><div class="eyebrow">Jiaqi Li Lab</div>
+    return f'''<section class="wrap listing"><div class="eyebrow">Mol-AI-Qlab</div>
     <h1>{tr("Publications","研究论文")}<em>.</em></h1>
     <div class="filters"><div>{buttons}</div><div class="links">{link(SCHOLAR,"Google Scholar")}{link(ORCID,"ORCID")}</div></div>
     {render_papers(by_year)}</section>'''
 
 def shell():
-    title=tr('Jiaqi Li Lab | ShanghaiTech University','李佳琦实验室 | 上海科技大学')
-    desc=tr('Jiaqi Li Lab studies genome regulation, single-cell genomics and artificial intelligence at ShanghaiTech University.', '上海科技大学李佳琦实验室，研究人工智能、单细胞组学与基因调控。')
+    title=tr('Mol-AI-Qlab | ShanghaiTech University','Mol-AI-Qlab 李佳琦实验室 | 上海科技大学')
+    desc=tr('Mol-AI-Qlab, led by Jiaqi Li at ShanghaiTech University, studies gene regulation with AI and single-cell genomics.', '上海科技大学李佳琦实验室 Mol-AI-Qlab，研究人工智能、单细胞组学与基因调控。')
     if page:
         title=({'about/':tr('Jiaqi Li','李佳琦'),'publications/':tr('Publications','论文')}[page]+' | '+title)
     nav=''
@@ -170,7 +170,7 @@ def shell():
       ('','software',tr('Software','软件')),('about/','',tr('Jiaqi Li','李佳琦')), (page,'contact',tr('Contact','联系'))]:
         current=' aria-current="page"' if target==page and not anchor else ''
         nav+=f'<a href="{href(target,anchor)}"{current}>{name}</a>'
-    brand=f'<a class="brand" href="{href()}"><img alt="" width="40" height="40" src="{root}lab/mark.svg">Jiaqi Li Lab</a>'
+    brand=f'<a class="brand" href="{href()}"><img alt="" width="40" height="40" src="{root}lab/mark.svg">Mol-AI-Qlab</a>'
     body={'':home,'about/':about,'publications/':publications}[page]()
     contact=link('mailto:'+EMAIL, EMAIL) if EMAIL else ''
     return f'''<!doctype html>
@@ -220,4 +220,4 @@ write('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 for path in ('about.html','cv/index.html'):
     to='../'*path.count('/')+'about/index.html'
     write(path,f'<!doctype html><meta charset="utf-8"><title>Jiaqi Li</title><meta http-equiv="refresh" content="0;url={to}"><a href="{to}">Jiaqi Li</a>')
-write('404.html',f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Jiaqi Li Lab</title><link rel="stylesheet" href="{URL}lab/site.css"><main class="wrap block"><h1>Page not found</h1><a class="link" href="{URL}">Jiaqi Li Lab →</a></main></html>')
+write('404.html',f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Mol-AI-Qlab</title><link rel="stylesheet" href="{URL}lab/site.css"><main class="wrap block"><h1>Page not found</h1><a class="link" href="{URL}">Mol-AI-Qlab →</a></main></html>')

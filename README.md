@@ -1,4 +1,4 @@
-# Jiaqi Li Lab · 李佳琦实验室
+# Mol-AI-Qlab · 李佳琦实验室
 
 Bilingual lab website and academic profile at ShanghaiTech University.
 

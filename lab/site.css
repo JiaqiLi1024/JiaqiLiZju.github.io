@@ -187,3 +187,6 @@ footer a:hover {color:#a9bbff}
   * {transition:none!important}
 }
 canvas:not(.helix) {mask-image:none;width:99%;top:45%;left:50%}
+.hero .intro h1 {font-size:min(6.65vw,99px);letter-spacing:-.05em;font-weight:400;line-height:1.09;white-space:nowrap}
+@media(max-width:850px){.hero .intro h1 {font-size:7.4vw}}
+@media(max-width:700px){.hero .intro h1 {font-size:min(14.1vw,78px)}}

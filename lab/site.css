@@ -26,7 +26,7 @@ header {position:sticky;top:0;z-index:10;background:white;border-bottom:1px soli
 .bar,.brand,nav,.lang,.actions,.link,.links,.button,figcaption,.section-head,.filters {display:flex;align-items:center}
 .bar {height:80px;gap:clamp(22px,3.2vw,54px)}
 .brand {font-weight:650;font-size:24px;letter-spacing:-1.05px;gap:10px;white-space:nowrap}
-nav {margin-left:auto;gap:clamp(20px,2.6vw,46px)}
+nav {margin-left:auto;gap:clamp(18px,2.2vw,40px);white-space:nowrap}
 nav,.lang,.actions,.link,summary {font-size:15px;font-weight:500}
 nav [aria-current] {color:var(--blue)}
 .lang {line-height:21px;border-left:1px solid #cdd3e0;padding-left:clamp(21px,2.4vw,40px);gap:7px;font-size:14px}
@@ -116,7 +116,7 @@ footer a:hover {color:#a9bbff}
   .wrap {width:89%}
   .brand {font-size:22px;gap:6px}
   .bar {gap:19px}
-  nav {gap:20px}
+  nav {gap:clamp(12px,calc(6vw - 40px),20px)}
   nav,.link,.button {font-size:14px}
   .lang {padding-left:18px}
   .intro p {font-size:19px}

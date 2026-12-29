@@ -68,11 +68,14 @@ def href(path='', anchor=''):
 def heading(title, action=''):
     return f'<div class="section-head"><h2>{title}</h2>{action}</div>'
 
+def is_preprint(i):
+    return papers[i][1] == 'bioRxiv'
+
 def render_papers(selected):
     result=''
     for i in selected:
         year, venue, title, authors, doi, repo = papers[i]
-        pre = venue=='bioRxiv'
+        pre = is_preprint(i)
         kind = 'preprint' if pre else 'journal'
         if pre:
             venue += tr(' · Preprint',' · 预印本')
@@ -128,6 +131,8 @@ def home():
     <section class="wrap block" id="research">{heading(tr('Research','研究方向'))}<div class="topics">{cards}</div></section>
     <section class="wrap block" id="publications">{heading(tr('Selected publications','代表性论文'),all_link)}
     {render_papers([0,3,5,7])}</section>
+    <section class="wrap block" id="preprints">{heading(tr('Preprints','预印本'))}
+    {render_papers(i for i in by_year if is_preprint(i))}</section>
     <section class="wrap block" id="software">{heading(tr('Software','开源软件'),link(GITHUB,'GitHub'))}
     <div class="software">{software}</div></section>'''
 
@@ -169,7 +174,8 @@ def shell():
     nav=''
     for target, anchor, name in [
       ('','research',tr('Research','研究方向')), ('publications/','',tr('Publications','论文')),
-      ('','software',tr('Software','软件')),('about/','',tr('Jiaqi Li','李佳琦')), (page,'contact',tr('Contact','联系'))]:
+      ('','preprints',tr('Preprints','预印本')), ('','software',tr('Software','软件')),
+      ('about/','',tr('Jiaqi Li','李佳琦')), (page,'contact',tr('Contact','联系'))]:
         current=' aria-current="page"' if target==page and not anchor else ''
         nav+=f'<a href="{href(target,anchor)}"{current}>{name}</a>'
     brand=f'<a class="brand" href="{href()}"><img alt="" width="40" height="40" src="{root}lab/mark.svg">Mol-AI-Qlab</a>'

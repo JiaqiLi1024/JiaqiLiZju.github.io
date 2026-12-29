@@ -109,7 +109,7 @@ def home():
     cards=''
     for i,(title,question,detail,pid) in enumerate(topics):
         cards+=f'''<article class="topic"><div class="motif">{icon(i)}</div><h3>{title}</h3>
-        <p>{question}</p><details><summary>{tr('Research details','研究详情')}<span aria-hidden="true">+</span></summary>
+        <p>{question}</p><details open><summary>{tr('Research details','研究详情')}<span aria-hidden="true">+</span></summary>
         <p>{detail}</p>{link("https://doi.org/"+papers[pid][4], tr("Related paper","相关论文"))}</details></article>'''
     projects=[
       (0,'DeepGeSeq',tr('A deep learning library for training and evaluating genomic sequence models.','用于训练与评估基因组序列模型的深度学习库。')),
@@ -120,7 +120,7 @@ def home():
     all_link=f'<a class="link" href="{href("publications/")}">{tr("View publications","论文列表")} {arrow}</a>'
     return f'''<section class="hero"><div class="wrap hero-grid">
     <div class="intro"><div class="eyebrow">{tr('ShanghaiTech University','上海科技大学')}</div>
-    <h1>Mol-AI-Qlab<em>.</em></h1><p>{intro}</p>
+    <h1>Mol-AI-Qlab</h1><p>{intro}</p>
     <div class="actions"><a class="button" href="#research">{tr('Explore research','探索研究')} <span class="down">{arrow}</span></a>
     <a class="link" href="{href("about/")}">{tr('Meet Jiaqi Li','关于李佳琦')} {arrow}</a></div></div>
     <figure><canvas id="atlas" role="img" width="1400" height="1000" data-names='{json.dumps(names,ensure_ascii=False)}' aria-label="{names[0]}"></canvas>
@@ -146,7 +146,7 @@ def about():
     return f'''<div class="wrap bio"><aside>
     <img class="portrait" src="{root}lab/jiaqi-li.jpg" alt="{tr("Illustration of Jiaqi Li at his desk","李佳琦在办公桌前的插画肖像")}" width="895" height="896">
     <div class="eyebrow">{tr("Principal investigator","课题组长")}</div>
-    <h1>{tr("Jiaqi Li","李佳琦")}<em>.</em></h1>
+    <h1>{tr("Jiaqi Li","李佳琦")}</h1>
     <p>{tr("李佳琦 · PhD","Jiaqi Li, PhD")}</p>{profiles()}</aside>
     <article><h2>{tr('About me','个人简介')}</h2>
     <p>{tr('I lead Mol-AI-Qlab at ShanghaiTech University’s School of Life Science and Technology. I study how cells read the genome. A question that guides my work is how cells with the same DNA come to express different sets of genes.', '我在上海科技大学生命科学与技术学院主持 Mol-AI-Qlab 课题组。我一直想理解，拥有相同 DNA 的细胞，为什么会表达不同的基因？')}</p>
@@ -162,7 +162,7 @@ def publications():
     buttons=''.join(f'<button data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{name}</button>' for k,name in
                     [('all',tr('All','全部')),('journal',tr('Journal articles','期刊论文')),('preprint',tr('Preprints','预印本'))])
     return f'''<section class="wrap listing"><div class="eyebrow">Mol-AI-Qlab</div>
-    <h1>{tr("Publications","研究论文")}<em>.</em></h1>
+    <h1>{tr("Publications","研究论文")}</h1>
     <div class="filters"><div>{buttons}</div><div class="links">{link(SCHOLAR,"Google Scholar")}{link(ORCID,"ORCID")}</div></div>
     {render_papers(by_year)}</section>'''
 

@@ -44,7 +44,7 @@ def icon(i):
     if i == 0:
         path = ''.join(f'<path d="M{x} {24-h:.1f}v{h*2:.1f}"/>' for x in range(2,48,3)
                        for h in [2+16*abs(math.sin((x-2)*.164))**2])
-    elif i == 1:
+    elif i == 2:
         path = '<path d="M24 45V32L10 20V9M24 32l14-12V9M10 20l9-6V4M38 20l-9-6V4M10 20l-7-4M38 20l7-4"/>'
         path += ''.join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="currentColor"/>' for x,y in [(10,9),(38,9),(19,4),(29,4),(3,16),(45,16),(24,32)])
     else:
@@ -87,25 +87,25 @@ def render_papers(selected):
     return '<div class="papers">'+result+'</div>'
 
 def home():
-    intro=tr('Jiaqi Li’s lab uses AI and single-cell genomics to study how DNA controls gene activity across species and in disease.',
-             '李佳琦实验室结合人工智能与单细胞组学，研究 DNA 序列如何调控基因表达，以及这些机制在物种演化和人类疾病中的作用。')
-    names = tr(['DNA sequence','Regulatory evolution','Single-cell atlas'],['DNA 序列','调控演化','单细胞图谱'])
+    intro=tr('Jiaqi Li’s lab uses AI and single-cell genomics to study how DNA shapes cell identity and how gene regulation evolves across species.',
+             '李佳琦实验室结合人工智能与单细胞组学，研究 DNA 序列如何塑造细胞特性，以及基因调控机制如何在不同物种间演化。')
+    names = tr(['DNA sequence','Single-cell atlas','Regulatory evolution'],['DNA 序列','单细胞图谱','调控演化'])
     topics=[
-      (tr('Sequence to function','从序列到功能'),
+      (tr('DNA sequence to function','从 DNA 序列到功能'),
        tr('Can we predict which genes a cell will switch on from its DNA sequence?',
           '能否从 DNA 序列预测某类细胞会表达哪些基因？'),
        tr('We build models that read long stretches of DNA to predict gene expression and chromatin activity. We compare their predictions with experimental measurements in different cell types.',
           '我们开发能读取长片段 DNA 的模型，预测基因表达和染色质活性，并在不同细胞类型中将预测结果与实验数据对照。'),3),
+      (tr('Single-cell omics','单细胞组学'),
+       tr('How do cells with the same DNA take on different identities and change state?',
+          '拥有相同 DNA 的细胞如何分化为不同类型，又如何改变自身状态？'),
+       tr('We combine single-cell measurements of gene expression and chromatin accessibility with spatial maps of tissues. These data help us identify what distinguishes cell types and how nearby cells respond to one another during inflammation.',
+          '我们结合单细胞基因表达、染色质可及性和空间转录组数据，构建组织中的细胞图谱，寻找区分细胞类型的调控特征，并研究炎症过程中相邻细胞如何相互影响。'),4),
       (tr('Regulatory evolution','基因调控的演化'),
        tr('Which parts of a cell’s regulatory program persist as species diverge?',
           '物种分化后，哪些细胞调控机制依然保守？'),
        tr('We compare single-cell atlases across species to trace the evolution of cell types. By linking these atlases to genome sequences, we look for regulatory changes that give rise to new traits.',
-          '我们比较不同物种的单细胞图谱，追踪细胞类型的演化，并结合基因组序列，寻找与新性状出现相关的调控变化。'),7),
-      (tr('Genetics of disease','疾病遗传学'),
-       tr('Why does a noncoding variant affect some cell types more than others?',
-          '为什么同一个非编码变异对不同细胞的影响不同？'),
-       tr('We combine genetic association studies with single-cell and spatial data to connect risk variants to the cells and genes they may affect. One focus is the interaction between immune and epithelial cells in inflammatory bowel disease.',
-          '我们结合遗传关联研究、单细胞和空间组学数据，寻找风险变异可能影响的细胞与基因，尤其关注炎症性肠病中免疫细胞与上皮细胞的相互作用。'),5)]
+          '我们比较不同物种的单细胞图谱，追踪细胞类型的演化，并结合基因组序列，寻找与新性状出现相关的调控变化。'),7)]
     cards=''
     for i,(title,question,detail,pid) in enumerate(topics):
         cards+=f'''<article class="topic"><div class="motif">{icon(i)}</div><h3>{title}</h3>

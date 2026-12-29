@@ -93,7 +93,7 @@
     seed=526
     ctx.setTransform(2,0,0,2,0,0)
     ctx.clearRect(0,0,700,500)
-    ;[helix,tree,atlas][frame]()
+    ;[helix,atlas,tree][frame]()
     caption.textContent=names[frame]
     document.querySelector('#counter').textContent='0'+(frame+1)+' / 03'
     canvas.setAttribute('aria-label',names[frame])

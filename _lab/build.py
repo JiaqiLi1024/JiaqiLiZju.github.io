@@ -138,7 +138,9 @@ def about():
       ('2019–2024',tr('PhD · Single-cell omics','博士 · 单细胞组学方向'),tr('Zhejiang University','浙江大学')),
       ('2015–2019',tr('BS · Agriculture','农学学士'),tr('Zhejiang University','浙江大学'))]
     career=''.join(f'<div><span>{dates}</span><h3>{role}</h3><p>{where}</p></div>' for dates,role,where in positions)
-    return f'''<div class="wrap bio"><aside><div class="eyebrow">{tr("Principal investigator","课题组长")}</div>
+    return f'''<div class="wrap bio"><aside>
+    <img class="portrait" src="{root}lab/jiaqi-li.jpg" alt="{tr("Illustration of Jiaqi Li at his desk","李佳琦在办公桌前的插画肖像")}" width="895" height="896">
+    <div class="eyebrow">{tr("Principal investigator","课题组长")}</div>
     <h1>{tr("Jiaqi Li","李佳琦")}<em>.</em></h1>
     <p>{tr("李佳琦 · PhD","Jiaqi Li, PhD")}</p>{profiles()}</aside>
     <article><h2>{tr('About me','个人简介')}</h2>

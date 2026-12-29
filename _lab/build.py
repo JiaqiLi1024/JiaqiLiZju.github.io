@@ -1,10 +1,11 @@
 """Generate both language editions with Python 3.9+ and no external packages."""
 from pathlib import Path
 from html import escape
-import json
+from hashlib import sha256
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
+ATLAS_VERSION = sha256((ROOT / "lab/atlas.js").read_bytes()).hexdigest()[:12]
 URL = "https://jiaqili1024.github.io/JiaqiLiZju.github.io/"
 SCHOLAR = "https://scholar.google.com/citations?user=B_uojoIAAAAJ&hl=en"
 ORCID = "https://orcid.org/0000-0002-4626-9000"
@@ -40,11 +41,11 @@ out = svg('<path d="M5 19 19 5M6 5h13v13"/>',16)
 globe = svg('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/>',17)
 menu = svg('<path d="M2 6h20M2 12h20M2 18h20"/>',24)
 
-def icon(i):
-    if i == 0:
+def icon(kind):
+    if kind == 'dna':
         path = ''.join(f'<path d="M{x} {24-h:.1f}v{h*2:.1f}"/>' for x in range(2,48,3)
                        for h in [2+16*abs(math.sin((x-2)*.164))**2])
-    elif i == 2:
+    elif kind == 'evolution':
         path = '<path d="M24 45V32L10 20V9M24 32l14-12V9M10 20l9-6V4M38 20l-9-6V4M10 20l-7-4M38 20l7-4"/>'
         path += ''.join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="currentColor"/>' for x,y in [(10,9),(38,9),(19,4),(29,4),(3,16),(45,16),(24,32)])
     else:
@@ -89,26 +90,26 @@ def render_papers(selected):
 def home():
     intro=tr('Jiaqi Li’s lab uses AI and single-cell genomics to study how DNA shapes cell identity and how gene regulation evolves across species.',
              '李佳琦实验室结合人工智能与单细胞组学，研究 DNA 序列如何塑造细胞特性，以及基因调控机制如何在不同物种间演化。')
-    names = tr(['DNA sequence','Single-cell atlas','Regulatory evolution'],['DNA 序列','单细胞图谱','调控演化'])
     topics=[
-      (tr('DNA sequence to function','从 DNA 序列到功能'),
+      ('dna', tr('DNA sequence','DNA 序列'), tr('DNA sequence to function','从 DNA 序列到功能'),
        tr('Can we predict which genes a cell will switch on from its DNA sequence?',
           '能否从 DNA 序列预测某类细胞会表达哪些基因？'),
        tr('We build models that read long stretches of DNA to predict gene expression and chromatin activity. We compare their predictions with experimental measurements in different cell types.',
           '我们开发能读取长片段 DNA 的模型，预测基因表达和染色质活性，并在不同细胞类型中将预测结果与实验数据对照。'),3),
-      (tr('Single-cell omics','单细胞组学'),
+      ('cell', tr('Single-cell atlas','单细胞图谱'), tr('Single-cell omics','单细胞组学'),
        tr('How do cells with the same DNA take on different identities and change state?',
           '拥有相同 DNA 的细胞如何分化为不同类型，又如何改变自身状态？'),
        tr('We combine single-cell measurements of gene expression and chromatin accessibility with spatial maps of tissues. These data help us identify what distinguishes cell types and how nearby cells respond to one another during inflammation.',
           '我们结合单细胞基因表达、染色质可及性和空间转录组数据，构建组织中的细胞图谱，寻找区分细胞类型的调控特征，并研究炎症过程中相邻细胞如何相互影响。'),4),
-      (tr('Regulatory evolution','基因调控的演化'),
+      ('evolution', tr('Regulatory evolution','调控演化'), tr('Regulatory evolution','基因调控的演化'),
        tr('Which parts of a cell’s regulatory program persist as species diverge?',
           '物种分化后，哪些细胞调控机制依然保守？'),
        tr('We compare single-cell atlases across species to trace the evolution of cell types. By linking these atlases to genome sequences, we look for regulatory changes that give rise to new traits.',
           '我们比较不同物种的单细胞图谱，追踪细胞类型的演化，并结合基因组序列，寻找与新性状出现相关的调控变化。'),7)]
     cards=''
-    for i,(title,question,detail,pid) in enumerate(topics):
-        cards+=f'''<article class="topic"><div class="motif">{icon(i)}</div><h3>{title}</h3>
+    first_caption = escape(topics[0][1])
+    for kind,caption,title,question,detail,pid in topics:
+        cards+=f'''<article class="topic" data-illustration="{kind}" data-caption="{escape(caption)}"><div class="motif">{icon(kind)}</div><h3>{title}</h3>
         <p>{question}</p><details open><summary>{tr('Research details','研究详情')}<span aria-hidden="true">+</span></summary>
         <p>{detail}</p>{link("https://doi.org/"+papers[pid][4], tr("Related paper","相关论文"))}</details></article>'''
     projects=[
@@ -123,8 +124,8 @@ def home():
     <h1>Mol-AI-Qlab</h1><p>{intro}</p>
     <div class="actions"><a class="button" href="#research">{tr('Explore research','探索研究')} <span class="down">{arrow}</span></a>
     <a class="link" href="{href("about/")}">{tr('Meet Jiaqi Li','关于李佳琦')} {arrow}</a></div></div>
-    <figure><canvas id="atlas" role="img" width="1400" height="1000" data-names='{json.dumps(names,ensure_ascii=False)}' aria-label="{names[0]}"></canvas>
-    <figcaption><span id="counter">01 / 03</span><span id="caption" aria-live="polite">{names[0]}</span>
+    <figure><canvas id="atlas" role="img" width="1400" height="1000" aria-label="{first_caption}"></canvas>
+    <figcaption><span id="counter">01 / 03</span><span id="caption" aria-live="polite">{first_caption}</span>
     <button data-step="-1" aria-label="{tr('Previous illustration','上一幅示意图')}">{arrow}</button>
     <button data-step="1" aria-label="{tr('Next illustration','下一幅示意图')}">{arrow}</button></figcaption></figure>
     </div></section>
@@ -194,7 +195,7 @@ def shell():
 <link rel="icon" href="{root}lab/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}lab/site.css">
 <script defer src="{root}lab/site.js"></script>
-{f'<script defer src="{root}lab/atlas.js"></script>' if not page else ''}
+{f'<script defer src="{root}lab/atlas.js?v={ATLAS_VERSION}"></script>' if not page else ''}
 </head>
 <body>
 <a class="skip" href="#main">{tr('Skip to content','跳到正文')}</a>

@@ -4,7 +4,20 @@
   if (!canvas) return
   const ctx = canvas.getContext('2d')
   const caption = document.querySelector('#caption')
-  const names = JSON.parse(canvas.dataset.names)
+  // Match each drawing to its research topic, including its localized caption.
+  const drawings = { dna: helix, cell: atlas, evolution: tree }
+  const slides = [...document.querySelectorAll('#research [data-illustration]')]
+    .map(topic => topic.dataset)
+  // Older cached homepages supplied only localized captions.
+  if (!slides.length && canvas.dataset.names) {
+    const captions = JSON.parse(canvas.dataset.names)
+    for (const illustration of ['dna', 'cell', 'evolution']) {
+      const match = { dna: /DNA/, cell: /cell|细胞/i, evolution: /evolution|演化/i }[illustration]
+      const label = captions.find(name => match.test(name))
+      if (label) slides.push({ illustration, caption: label })
+    }
+  }
+  if (!slides.length) return
   const TAU = 2 * Math.PI
   let seed, frame = 0
   function rand() {
@@ -88,15 +101,17 @@
     }
   }
   function render(i) {
-    frame = (i+names.length)%names.length
-    canvas.classList.toggle("helix",frame === 0)
+    frame = (i + slides.length) % slides.length
+    const { illustration, caption: label } = slides[frame]
+    canvas.classList.toggle('helix', illustration === 'dna')
     seed=526
     ctx.setTransform(2,0,0,2,0,0)
     ctx.clearRect(0,0,700,500)
-    ;[helix,atlas,tree][frame]()
-    caption.textContent=names[frame]
-    document.querySelector('#counter').textContent='0'+(frame+1)+' / 03'
-    canvas.setAttribute('aria-label',names[frame])
+    drawings[illustration]()
+    caption.textContent = label
+    const number = n => String(n).padStart(2, '0')
+    document.querySelector('#counter').textContent = number(frame+1) + ' / ' + number(slides.length)
+    canvas.setAttribute('aria-label', label)
   }
   document.querySelectorAll('[data-step]').forEach(btn => {
     btn.addEventListener('click', () => render(frame+Number(btn.dataset.step)))

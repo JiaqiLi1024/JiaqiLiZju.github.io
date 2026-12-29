@@ -7,7 +7,7 @@ Bilingual lab website and academic profile at ShanghaiTech University.
 
 ## Editing
 
-Edit the shared content and templates in [_lab/build.py](_lab/build.py). The contact email is in `EMAIL`. Append papers to the `papers` list to keep the featured papers and software references stable. Update the English and Chinese text together in each `tr()` call.
+Edit the shared content and templates in [_lab/build.py](_lab/build.py). List contact addresses in `EMAILS`, primary address first. Append papers to the `papers` list to keep the featured papers and software references stable. Update the English and Chinese text together in each `tr()` call.
 
 Run `python3 _lab/build.py` from this directory with Python 3.9 or later. Commit the generated HTML and sitemap together with the source. No external packages are needed. Open `index.html` directly for local review.
 

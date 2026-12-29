@@ -9,7 +9,7 @@ URL = "https://jiaqili1024.github.io/JiaqiLiZju.github.io/"
 SCHOLAR = "https://scholar.google.com/citations?user=B_uojoIAAAAJ&hl=en"
 ORCID = "https://orcid.org/0000-0002-4626-9000"
 GITHUB = "https://github.com/JiaqiLi1024"
-EMAIL = "jiaqili@zju.edu.cn"
+EMAILS = ("lijq2@shanghaitech.edu.cn", "jiaqili@zju.edu.cn")
 PAGES = ("", "about/", "publications/")
 # Year, venue, title, authors, DOI, optional code repository
 papers = [
@@ -174,7 +174,7 @@ def shell():
         nav+=f'<a href="{href(target,anchor)}"{current}>{name}</a>'
     brand=f'<a class="brand" href="{href()}"><img alt="" width="40" height="40" src="{root}lab/mark.svg">Mol-AI-Qlab</a>'
     body={'':home,'about/':about,'publications/':publications}[page]()
-    contact=link('mailto:'+EMAIL, EMAIL) if EMAIL else ''
+    contact = '<br>'.join(link('mailto:' + address, address) for address in EMAILS)
     return f'''<!doctype html>
 <html lang="{tr('en','zh-CN')}">
 <head>
